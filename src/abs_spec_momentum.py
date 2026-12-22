@@ -9,6 +9,8 @@ import scipy as sc
 import h5py
 import sys
 
+APPROX_LABELS = {"sk": "Slater-Koster", "mulliken": "Mulliken", "onsite_expansion": "Onsite expansion" }
+
 def generate_spectra(tb_files, ktuple, filled_bands, momentum=False):
     kFrac = k_grid(n_points=ktuple)
     eta_eV = 0.1
@@ -47,7 +49,6 @@ def generate_spectra(tb_files, ktuple, filled_bands, momentum=False):
                                         filled_bands=filled_bands, 
                                         eta_eV=eta_eV,
                                         T_K=300,
-                                        # range_omega=(4,15),
             )
             with h5py.File(f'{tb_model['approx']}-cond.hdf5', 'w') as f:
                 f.attrs['latest_change'] = str(np.datetime64("now"))
@@ -59,30 +60,34 @@ def generate_spectra(tb_files, ktuple, filled_bands, momentum=False):
                 dset_sigma = f.create_dataset('sigma', data=sigma)
                 dset_sigma.attrs['unit'] = 'a.u.'
 
-def compare_spectra(specfiles):
-    fig, ax = plt.subplots()
+def compare_spectra(specfiles, outfile=None):
+    fig, ax = plt.subplots(figsize=(10,7))
     for spec in specfiles:
         with h5py.File(spec, 'r') as f:
             omega = np.array(f['omega'])
             sigma = np.array(f['sigma'])
-            ax.plot(au_to_eV(omega), np.real(sigma[:,0,0]), label=f.attrs.get('approx'))
+            ax.plot(au_to_eV(omega), np.real(sigma[:,0,0]), label=APPROX_LABELS[f.attrs.get('approx')])
             print(np.allclose(np.real(sigma[:,0,0]), np.real(sigma[:,1,1])))
     ax.set_xlabel(r'$\omega$ [eV]')
     ax.legend()
+    if not outfile is None:
+        plt.savefig(outfile)
     plt.show()
 
 if __name__ == "__main__":
     tb_files = [
-        'ZnO_zincblende_mulliken.hdf5','ZnO_zincblende_onsite_expansion.hdf5', 
-                # 'ZnO_zincblende_onsite_only.hdf5', 'ZnO_zincblende_shift_only.hdf5', 
-                'ZnO_zincblende_sk.hdf5']
+        # 'ZnO_zincblende_mulliken.hdf5','ZnO_zincblende_onsite_expansion.hdf5', 
+                'graphene_onsite_only.hdf5', 'graphene_shift_only.hdf5', 
+                # 'ZnO_zincblende_sk.hdf5'
+                ]
     single = ['graphene_sk.hdf5']
-    generate_spectra(tb_files=single, ktuple=(100,100,1), filled_bands=4, momentum=True) 
-    spectra = ['onsite_expansion-condZnOwurtzite.hdf5', 'sk-condZnOwurtzite.hdf5', 'mulliken-condZnOwurtzite.hdf5', 
-            #    'shift_only-cond.hdf5', 'onsite_only-cond.hdf5'
+    generate_spectra(tb_files=tb_files, ktuple=(100,100,1), filled_bands=4, momentum=False) 
+    spectra = [
+    # 'onsite_expansion-condGaAs.hdf5', 'sk-condGaAs.hdf5', 'mulliken-condGaAs.hdf5', 
+               'shift_only-cond.hdf5', 'onsite_only-cond.hdf5'
                ]
     momentum_comparison = ['momentum-cond.hdf5', 'sk-cond.hdf5']
-    compare_spectra(specfiles=momentum_comparison)
+    compare_spectra(specfiles=spectra, outfile="hBN_abs.pdf")
 
     # lattice, cells, degeneracies, Hr, Sr, Rr = read_tb("./data/seedname_graphene/seedname_tb.dat") 
     # kFrac = k_grid(n_points=(30,30,1))

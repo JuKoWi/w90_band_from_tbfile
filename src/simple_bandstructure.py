@@ -50,27 +50,29 @@ import numpy as np
 # bs =Bands.from_custom_tb(tb_file='data/seedname_diamond/seedname_tb.dat', bz_path='LGXL', label_to_k=utils.FCC_LABEL_TO_K)
 
 """GaAs"""
-# bs1 = Bands.from_hdf5(tb_file='GaAs_sk.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
-# tbmodel1 = parse_hdf5(filename="GaAs_sk.hdf5")
-# bs1.set_velocity(tb_model=tbmodel1)
-# bs2 = Bands.from_hdf5(tb_file='GaAs_onsite_expansion.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
-# tbmodel2 = parse_hdf5(filename="GaAs_onsite_expansion.hdf5")
-# bs2.set_velocity(tb_model=tbmodel2)
-# bs3 = Bands.from_hdf5(tb_file='GaAs_mulliken.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
-# tbmodel3 = parse_hdf5(filename='GaAs_mulliken.hdf5')
-# bs3.set_velocity(tb_model=tbmodel3)
-# bs2 = Bands.from_seedname(tb_file='data/seedname_GaAs/seedname_tb.dat', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
+if False:
+    bs1 = Bands.from_hdf5(tb_file='GaAs_sk.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
+    tbmodel1 = parse_hdf5(filename="GaAs_sk.hdf5")
+    # bs1.set_velocity(tb_model=tbmodel1)
+    # bs2 = Bands.from_hdf5(tb_file='GaAs_onsite_expansion.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
+    # tbmodel2 = parse_hdf5(filename="GaAs_onsite_expansion.hdf5")
+    # bs2.set_velocity(tb_model=tbmodel2)
+    # bs3 = Bands.from_hdf5(tb_file='GaAs_mulliken.hdf5', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
+    # tbmodel3 = parse_hdf5(filename='GaAs_mulliken.hdf5')
+    # bs3.set_velocity(tb_model=tbmodel3)
+    # bs2 = Bands.from_seedname(tb_file='data/seedname_GaAs/seedname_tb.dat', bz_path='LGXK', label_to_k=utils.FCC_LABEL_TO_K)
 
 """ZnO wurtzite"""
-bs1 = Bands.from_hdf5(tb_file='ZnO_wurtzite_sk.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
-tbmodel1 = parse_hdf5('ZnO_wurtzite_sk.hdf5')
-bs1.set_velocity(tb_model=tbmodel1)
-bs2 = Bands.from_hdf5(tb_file='ZnO_wurtzite_onsite_expansion.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
-tbmodel2 = parse_hdf5('ZnO_wurtzite_onsite_expansion.hdf5')
-bs2.set_velocity(tb_model=tbmodel2)
-bs3 = Bands.from_hdf5(tb_file='ZnO_wurtzite_mulliken.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
-tbmodel3 = parse_hdf5('ZnO_wurtzite_mulliken.hdf5')
-bs3.set_velocity(tb_model=tbmodel3)
+if False:
+    bs1 = Bands.from_hdf5(tb_file='ZnO_wurtzite_sk.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
+    tbmodel1 = parse_hdf5('ZnO_wurtzite_sk.hdf5')
+    bs1.set_velocity(tb_model=tbmodel1)
+    bs2 = Bands.from_hdf5(tb_file='ZnO_wurtzite_onsite_expansion.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
+    tbmodel2 = parse_hdf5('ZnO_wurtzite_onsite_expansion.hdf5')
+    bs2.set_velocity(tb_model=tbmodel2)
+    bs3 = Bands.from_hdf5(tb_file='ZnO_wurtzite_mulliken.hdf5', bz_path='GMKGALHA', label_to_k=utils.WURTZITE_LABEL_TO_K)
+    tbmodel3 = parse_hdf5('ZnO_wurtzite_mulliken.hdf5')
+    bs3.set_velocity(tb_model=tbmodel3)
 
 """ZnO zincblende"""
 # bs1 = Bands.from_hdf5(tb_file='ZnO_zincblende_sk.hdf5', bz_path='GXWKGLUWLK', label_to_k=utils.FCC_LABEL_TO_K)
@@ -99,7 +101,7 @@ bs3.set_velocity(tb_model=tbmodel3)
 # tb_model = parse_hdf5(filename='hBN_mulliken.hdf5')
 # bs3.set_velocity(tb_model=tb_model)
 
-if True:
+if False:
 # colorcoded_bandstructures(bs=bs3, component='xy', n_occ=9)
 # colorcoded_bandstructures(bs=bs3, component='xy', n_occ=9, momentum=True)
     colorcoded_bandstructures(bs=bs1, component='xy', n_occ=18)
@@ -114,5 +116,5 @@ if True:
                         #  bs3
                         # bs_dftb
                          ], 
-                        energy_range_eV=(-10, 10)
+                        # energy_range_eV=(-10, 10)
                         )

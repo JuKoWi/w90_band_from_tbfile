@@ -61,7 +61,7 @@ else:
                                     cellvec_au=lattice, 
                                     lat_points=cells, 
                                     degeneracies=degeneracies, 
-                                    filled_bands=9, 
+                                    filled_bands=9*5*5, 
                                     eta_eV=0.1,
                                     T_K=300,
                                        )

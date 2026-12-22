@@ -400,7 +400,7 @@ def optical_cond_from_r(Sr, Hr, Rr, kFrac, cellvec_au, lat_points, degeneracies,
             pk1 = vk_bloch[:,m,n,:]
             pk2 = vk_bloch[:,n,m,:]
             pk_prod = np.einsum('ka, kb -> kab', pk1, pk2)
-            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*0.5*eta)
+            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*eta)
             if path is None:
                 path = np.einsum_path('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize='optimal')[0]
             sigma += np.einsum('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize=path)
@@ -447,7 +447,7 @@ def optical_cond_from_p(Sr, Hr, pr, kFrac, cellvec_au, lat_points, degeneracies,
             pk1 = pk_bloch[:,m,n,:]
             pk2 = pk_bloch[:,n,m,:]
             pk_prod = np.einsum('ka, kb -> kab', pk1, pk2)
-            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*0.5*eta)
+            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*eta)
             if path is None:
                 path = np.einsum_path('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize='optimal')[0]
             sigma += np.einsum('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize=path)
@@ -487,7 +487,7 @@ def optical_cond_slow(Sr, Hr, Rr, kFrac, lattice_au, cells, degeneracies, valenc
     sigma = np.zeros(shape=(nomega, 3, 3), dtype=complex)
     path = None
     for i,o in enumerate(omega):
-        denominator = 1/(de - o + 1j*0.5*smear)
+        denominator = 1/(de - o + 1j*smear)
         if path is None:
             path = np.einsum_path('kmn, kmn, kmnab -> ab', denominator, fermi_difference, dyad, optimize='optimal')[0]
         sigma[i,...] = np.einsum('kmn, kmn, kmnab -> ab', denominator, fermi_difference, dyad, optimize=path)
@@ -546,7 +546,7 @@ def optical_cond_from_v(Sr, Hr, vr, kFrac, lattice_au, cells, degeneracies, vale
             pk1 = vk_bloch[:,m,n,:]
             pk2 = vk_bloch[:,n,m,:]
             pk_prod = np.einsum('ka, kb -> kab', pk1, pk2)
-            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*0.5*eta)
+            denominator = 1 /(dE[None,:] + omega[:,None] + 1j*eta)
             if path is None:
                 path = np.einsum_path('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize='optimal')[0]
             sigma += np.einsum('kab,k,ok ->oab ', pk_prod, fermi_fac, denominator, optimize=path)
